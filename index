@@ -1,0 +1,400 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Voie Boutique | Elegância em cada detalhe</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #fffafa;
+      color: #4b3b40;
+    }
+
+    header {
+      background: #f8dfe7;
+      padding: 25px 15px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-family: Georgia, serif;
+      font-size: 36px;
+      letter-spacing: 3px;
+      color: #8b5267;
+    }
+
+    header p {
+      margin-top: 8px;
+      color: #805969;
+    }
+
+    nav {
+      background: white;
+      padding: 15px;
+      text-align: center;
+      border-bottom: 1px solid #f2d5df;
+    }
+
+    nav a {
+      color: #8b5267;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: bold;
+    }
+
+    .banner {
+      padding: 75px 20px;
+      text-align: center;
+      background: linear-gradient(#fcecf1, #fffafa);
+    }
+
+    .banner h2 {
+      font-family: Georgia, serif;
+      font-size: 38px;
+      color: #92576e;
+      margin-bottom: 15px;
+    }
+
+    .banner p {
+      font-size: 17px;
+      margin-bottom: 25px;
+    }
+
+    .botao {
+      display: inline-block;
+      background: #c77d98;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .botao:hover {
+      background: #a85e7a;
+    }
+
+    .titulo {
+      text-align: center;
+      padding: 45px 15px 25px;
+    }
+
+    .titulo h2 {
+      font-family: Georgia, serif;
+      font-size: 30px;
+      color: #92576e;
+    }
+
+    .titulo p {
+      margin-top: 10px;
+      color: #806b73;
+    }
+
+    .produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+      padding: 20px 6% 55px;
+    }
+
+    .produto {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 3px 14px rgba(150, 90, 110, 0.12);
+      text-align: center;
+      padding-bottom: 22px;
+      transition: 0.3s;
+    }
+
+    .produto:hover {
+      transform: translateY(-5px);
+    }
+
+    .produto img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      background: #f8e9ee;
+    }
+
+    .produto h3 {
+      color: #92576e;
+      margin: 17px 10px 8px;
+      font-family: Georgia, serif;
+      font-size: 21px;
+    }
+
+    .descricao {
+      font-size: 14px;
+      line-height: 1.6;
+      padding: 0 16px;
+      min-height: 67px;
+      color: #6e5a62;
+    }
+
+    .preco {
+      font-weight: bold;
+      color: #a85e7a;
+      margin: 13px 0;
+      font-size: 17px;
+    }
+
+    .produto .botao {
+      font-size: 14px;
+      padding: 10px 18px;
+    }
+
+    .sobre {
+      background: #f9e7ed;
+      text-align: center;
+      padding: 55px 20px;
+    }
+
+    .sobre h2 {
+      font-family: Georgia, serif;
+      font-size: 30px;
+      color: #92576e;
+      margin-bottom: 15px;
+    }
+
+    .sobre p {
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.8;
+    }
+
+    .contato {
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .contato h2 {
+      color: #92576e;
+      font-family: Georgia, serif;
+      margin-bottom: 15px;
+    }
+
+    footer {
+      background: #f4dce5;
+      text-align: center;
+      padding: 20px;
+      color: #805969;
+      font-size: 14px;
+    }
+
+    .whatsapp-fixo {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #25d366;
+      color: white;
+      text-decoration: none;
+      padding: 14px 18px;
+      border-radius: 30px;
+      font-weight: bold;
+      box-shadow: 0 3px 10px #999;
+      z-index: 10;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 28px;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 6px;
+        font-size: 14px;
+      }
+
+      .banner h2 {
+        font-size: 29px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>LA VOIE BOUTIQUE</h1>
+    <p>Elegância em cada detalhe</p>
+  </header>
+
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#colecao">Coleção</a>
+    <a href="#sobre">Sobre nós</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <section class="banner" id="inicio">
+    <h2>Vista sua melhor versão</h2>
+    <p>Peças escolhidas para valorizar sua beleza e seu estilo.</p>
+    <a class="botao" href="#colecao">Conheça nossa coleção</a>
+  </section>
+
+  <section id="colecao">
+    <div class="titulo">
+      <h2>Nossa Coleção</h2>
+      <p>Encontre a peça perfeita para cada ocasião.</p>
+    </div>
+
+    <div class="produtos">
+
+      <div class="produto">
+        <img src="vestido-preto.jpg" alt="Vestido longo preto com fenda e costas abertas">
+        <h3>Vestido Longo Elegance</h3>
+        <p class="descricao">
+          Vestido longo preto com fenda lateral e costas abertas.
+          Uma peça sofisticada, ideal para festas, jantares e ocasiões especiais.
+        </p>
+        <p class="preco">R$ 200,00</p>
+        <a class="botao" href="https://wa.me/5515997576895?text=Olá! Tenho interesse no Vestido Longo Elegance." target="_blank">Comprar pelo WhatsApp</a>
+      </div>
+
+      <div class="produto">
+        <img src="vestido-rosa.jpg" alt="Vestido rosa delicado">
+        <h3>Vestido Rosa Charm</h3>
+        <p class="descricao">
+          Vestido rosa com visual delicado e feminino.
+          Perfeito para passeios, encontros e eventos durante o dia.
+        </p>
+        <p class="preco">Consulte disponibilidade</p>
+        <a class="botao" href="https://wa.me/5515997576895?text=Olá! Quero saber sobre o Vestido Rosa Charm." target="_blank">Consultar pelo WhatsApp</a>
+      </div>
+
+      <div class="produto">
+        <img src="vestido-midi.jpg" alt="Vestido midi feminino">
+        <h3>Vestido Midi Clássico</h3>
+        <p class="descricao">
+          Modelo midi elegante e versátil, ideal para compor produções
+          sofisticadas no trabalho ou em ocasiões especiais.
+        </p>
+        <p class="preco">Consulte disponibilidade</p>
+        <a class="botao" href="https://wa.me/5515997576895?text=Olá! Quero saber sobre o Vestido Midi Clássico." target="_blank">Consultar pelo WhatsApp</a>
+      </div>
+
+      <div class="produto">
+        <img src="conjunto.jpg" alt="Conjunto feminino">
+        <h3>Conjunto Modern Chic</h3>
+        <p class="descricao">
+          Conjunto feminino com visual moderno e elegante.
+          Uma opção prática para criar um look completo com muito estilo.
+        </p>
+        <p class="preco">Consulte disponibilidade</p>
+        <a class="botao" href="https://wa.me/5515997576895?text=Olá! Tenho interesse no Conjunto Modern Chic." target="_blank">Consultar pelo WhatsApp</a>
+      </div>
+
+      <div class="produto">
+        <img src="blusa.jpg" alt="Blusa feminina elegante">
+        <h3>Blusa Delicada</h3>
+        <p class="descricao">
+          Blusa feminina com acabamento delicado.
+          Combina com calças, saias e shorts para looks casuais ou elegantes.
+        </p>
+        <p class="preco">Consulte disponibilidade</p>
+        <a class="botao" href="https://wa.me/5515997576895?text=Olá! Quero saber sobre a Blusa Delicada." target="_blank">Consultar pelo WhatsApp</a>
+      </div>
+
+      <div class="produto">
+        <img src="calca.jpg" alt="Calça feminina de alfaiataria">
+        <h3>Calça Alfaiataria</h3>
+        <p class="descricao">
+          Calça de inspiração clássica, perfeita para produções elegantes.
+          Uma peça versátil para combinar com camisas e blusas.
+        </p>
+        <p class="preco">Consulte disponibilidade</p>
+        <a class="botao" href="https://wa.me/5515997576895?text=Olá! Tenho interesse na Calça Alfaiataria." target="_blank">Consultar pelo WhatsApp</a>
+      </div>
+
+      <div class="produto">
+        <img src="saia.jpg" alt="Saia feminina">
+        <h3>Saia Feminina</h3>
+        <p class="descricao">
+          Saia charmosa e versátil para compor looks delicados.
+          Combine com blusas e acessórios para diferentes ocasiões.
+        </p>
+        <p class="preco">Consulte disponibilidade</p>
+        <a class="botao" href="https://wa.me/5515997576895?text=Olá! Quero saber sobre a Saia Feminina." target="_blank">Consultar pelo WhatsApp</a>
+      </div>
+
+      <div class="produto">
+        <img src="short.jpg" alt="Short feminino">
+        <h3>Short Casual Chic</h3>
+        <p class="descricao">
+          Short feminino para produções leves e modernas.
+          Ideal para passeios e dias mais descontraídos.
+        </p>
+        <p class="preco">Consulte disponibilidade</p>
+        <a class="botao" href="https://wa.me/5515997576895?text=Olá! Quero saber sobre o Short Casual Chic." target="_blank">Consultar pelo WhatsApp</a>
+      </div>
+
+      <div class="produto">
+        <img src="bolsa.jpg" alt="Bolsa feminina">
+        <h3>Bolsa Elegance</h3>
+        <p class="descricao">
+          Acessório para complementar seu visual com praticidade e estilo.
+          Uma escolha charmosa para o dia a dia.
+        </p>
+        <p class="preco">Consulte disponibilidade</p>
+        <a class="botao" href="https://wa.me/5515997576895?text=Olá! Tenho interesse na Bolsa Elegance." target="_blank">Consultar pelo WhatsApp</a>
+      </div>
+
+      <div class="produto">
+        <img src="acessorios.jpg" alt="Acessórios femininos">
+        <h3>Acessórios Especiais</h3>
+        <p class="descricao">
+          Detalhes que fazem a diferença na produção.
+          Escolha acessórios para deixar seu look ainda mais especial.
+        </p>
+        <p class="preco">Consulte disponibilidade</p>
+        <a class="botao" href="https://wa.me/5515997576895?text=Olá! Quero conhecer os acessórios da loja." target="_blank">Consultar pelo WhatsApp</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="sobre" id="sobre">
+    <h2>Sobre a La Voie Boutique</h2>
+    <p>
+      A La Voie Boutique acredita que cada mulher merece se sentir
+      bonita, confiante e especial. Nossa seleção reúne peças versáteis,
+      elegantes e cheias de personalidade para acompanhar você em
+      todos os momentos.
+    </p>
+  </section>
+
+  <section class="contato" id="contato">
+    <h2>Fale com a gente!</h2>
+    <p>Consulte tamanhos, cores, valores e disponibilidade.</p>
+    <br>
+    <a class="botao" href="https://wa.me/5515997576895?text=Olá! Vim pelo site da La Voie Boutique." target="_blank">
+      Conversar pelo WhatsApp
+    </a>
+    <p style="margin-top: 18px;">WhatsApp: (15) 99757-6895</p>
+  </section>
+
+  <footer>
+    <p>© 2026 La Voie Boutique - Todos os direitos reservados.</p>
+    <p>Elegância em cada detalhe.</p>
+  </footer>
+
+  <a class="whatsapp-fixo" href="https://wa.me/5515997576895" target="_blank">
+    WhatsApp
+  </a>
+
+</body>
+</html>
+```

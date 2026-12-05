@@ -1,49 +1,24 @@
 
-<!-- 1. Vestido preto -->
-<p class="preco">R$ 199,90</p>
-
-<!-- 2. Vestido rosa -->
-<p class="preco">R$ 179,90</p>
-
-<!-- 3. Vestido midi -->
-<p class="preco">R$ 169,90</p>
-
-<!-- 4. Conjunto -->
-<p class="preco">R$ 219,90</p>
-
-<!-- 5. Blusa -->
-<p class="preco">R$ 79,90</p>
-
-<!-- 6. Calça -->
-<p class="preco">R$ 139,90</p>
-
-<!-- 7. Saia -->
-<p class="preco">R$ 99,90</p>
-
-<!-- 8. Short -->
-<p class="preco">R$ 89,90</p>
-
-<!-- 9. Bolsa -->
-<p class="preco">R$ 129,90</p>
-
-<!-- 10. Acessórios -->
-<p class="preco">R$ 49,90</p>
-
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>La Voie Boutique</title>
 
 <style>
+:root {
+    --rosa: #d58ca7;
+    --rosa-escuro: #a85e7a;
+    --rosa-claro: #faeaf0;
+    --fundo: #fff8fa;
+    --texto: #59464e;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
 }
 
 html {
@@ -51,55 +26,59 @@ html {
 }
 
 body {
-    background: #fffafa;
-    color: #55434a;
+    font-family: Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.6;
 }
 
 /* CABEÇALHO */
 
 header {
-    background: linear-gradient(135deg, #f8dfe7, #fff0f5);
+    background: linear-gradient(120deg, #f8dfe8, #fff7fa, #f3d6e2);
     text-align: center;
-    padding: 35px 15px;
+    padding: 32px 15px;
 }
 
 header h1 {
+    font: bold clamp(28px, 5vw, 43px) Georgia, serif;
+    letter-spacing: 5px;
     color: #92576e;
-    font-family: Georgia, serif;
-    font-size: 36px;
-    letter-spacing: 4px;
 }
 
 header p {
-    margin-top: 12px;
+    margin-top: 8px;
     color: #805969;
     letter-spacing: 2px;
+    font-size: 12px;
+    text-transform: uppercase;
 }
 
-/* MENU */
+/* MENU FIXO */
 
 nav {
-    background: white;
-    padding: 18px;
-    text-align: center;
-    border-bottom: 1px solid #f1d5df;
     position: sticky;
     top: 0;
-    z-index: 100;
-    box-shadow: 0 4px 15px rgba(150,90,110,.08);
+    z-index: 50;
+    background: rgba(255,255,255,.95);
+    padding: 16px 10px;
+    text-align: center;
+    border-bottom: 1px solid #f1d5df;
+    box-shadow: 0 5px 18px #9b60700d;
 }
 
 nav a {
+    display: inline-block;
     text-decoration: none;
     color: #92576e;
+    font-size: 13px;
     font-weight: bold;
-    margin: 12px;
-    display: inline-block;
+    margin: 4px 13px;
     transition: .3s;
 }
 
 nav a:hover {
-    color: #d28da7;
+    color: #c77d98;
     transform: translateY(-3px);
 }
 
@@ -109,78 +88,102 @@ nav a:hover {
     text-align: center;
     padding: 100px 20px;
     background:
-      radial-gradient(circle at 15% 20%, white, transparent 35%),
-      linear-gradient(135deg, #fcecf1, #fffafa, #f7dce6);
-    animation: aparecer 1s ease;
+        radial-gradient(ellipse at 15% 15%, #fff, transparent 35%),
+        linear-gradient(135deg, #f9e4ec, #fff9fb 55%, #f3dce5);
+    overflow: hidden;
 }
 
 .banner h2 {
+    font: normal clamp(35px, 6vw, 58px) Georgia, serif;
     color: #92576e;
-    font-family: Georgia, serif;
-    font-size: 42px;
+    line-height: 1.2;
     margin-bottom: 18px;
 }
 
-.banner p {
-    margin-bottom: 28px;
-    font-size: 17px;
+.banner h2 span {
+    color: #c77d98;
+    font-style: italic;
 }
+
+.banner p {
+    max-width: 590px;
+    margin: 0 auto 28px;
+    color: #765f68;
+}
+
+.mini-titulo {
+    color: #a76c82;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+/* BOTÕES */
 
 .botao {
     display: inline-block;
-    background: #c77d98;
+    background: linear-gradient(135deg, #d995ae, #b96f8c);
     color: white;
     text-decoration: none;
-    padding: 13px 25px;
+    padding: 13px 24px;
     border-radius: 30px;
     font-weight: bold;
+    font-size: 12px;
+    box-shadow: 0 8px 20px #bd789333;
     transition: .3s;
-    box-shadow: 0 5px 15px rgba(199,125,152,.2);
 }
 
 .botao:hover {
-    background: #a85e7a;
     transform: translateY(-4px);
-    box-shadow: 0 9px 20px rgba(168,94,122,.3);
+    box-shadow: 0 12px 24px #bd789355;
 }
 
-/* SEPARADORES */
+/* DIVISÓRIAS DECORATIVAS */
 
-.separador {
+.divisoria {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 18px;
-    padding: 30px 15px;
-    color: #bd7892;
-    font-family: Georgia, serif;
-    font-size: 14px;
-    letter-spacing: 3px;
+    gap: 16px;
+    padding: 22px 15px;
+    color: #a76c82;
+    font: italic 16px Georgia, serif;
+    letter-spacing: 1px;
+    background: white;
 }
 
-.separador::before,
-.separador::after {
+.divisoria::before,
+.divisoria::after {
     content: "";
     height: 1px;
-    width: 90px;
-    background: #e8bdcb;
+    width: min(18vw, 150px);
+    background: linear-gradient(90deg, transparent, #d8a4b7);
 }
 
 /* TÍTULOS */
 
 .titulo {
     text-align: center;
-    padding: 45px 15px 25px;
+    padding: 60px 15px 28px;
+}
+
+.titulo small {
+    color: #b77c93;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
 }
 
 .titulo h2 {
     color: #92576e;
-    font-family: Georgia, serif;
-    font-size: 32px;
+    font: normal clamp(29px, 4vw, 38px) Georgia, serif;
+    margin: 8px 0;
 }
 
 .titulo p {
-    margin-top: 12px;
+    color: #806c73;
+    font-size: 14px;
 }
 
 /* PRODUTOS */
@@ -188,145 +191,153 @@ nav a:hover {
 .produtos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 30px;
-    padding: 25px 6% 65px;
+    gap: 28px;
+    padding: 20px 6% 70px;
+    max-width: 1400px;
+    margin: auto;
 }
 
 .produto {
     background: white;
-    border-radius: 18px;
+    border-radius: 6px;
     overflow: hidden;
     text-align: center;
-    box-shadow: 0 5px 20px rgba(150,90,110,.10);
-    padding-bottom: 25px;
-    border: 1px solid #f5e4ea;
-    transition: transform .4s, box-shadow .4s;
+    box-shadow: 0 7px 28px #9c657414;
+    border: 1px solid #f4e3e9;
+    transition: transform .35s, box-shadow .35s;
 }
 
 .produto:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 30px rgba(150,90,110,.18);
+    transform: translateY(-9px);
+    box-shadow: 0 18px 35px #9c657426;
 }
 
 .produto img {
+    display: block;
     width: 100%;
-    height: 310px;
+    height: 320px;
     object-fit: cover;
     background: #f8e9ee;
     transition: transform .6s;
 }
 
 .produto:hover img {
-    transform: scale(1.06);
+    transform: scale(1.05);
+}
+
+.produto-conteudo {
+    padding: 0 17px 25px;
 }
 
 .produto h3 {
     color: #92576e;
-    font-family: Georgia, serif;
-    font-size: 21px;
-    margin: 20px 10px 12px;
+    font: normal 22px Georgia, serif;
+    margin: 19px 5px 8px;
 }
 
 .descricao {
-    font-size: 14px;
-    line-height: 1.7;
-    padding: 0 18px;
-    min-height: 75px;
-    color: #6e5a62;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #76636a;
+    min-height: 65px;
 }
 
 .preco {
     color: #a85e7a;
     font-weight: bold;
-    margin: 17px 0;
+    font-size: 21px;
+    margin: 15px 0;
+}
+
+.preco small {
+    display: block;
+    font-size: 9px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    color: #b28a99;
+    text-transform: uppercase;
 }
 
 .produto .botao {
-    font-size: 13px;
+    font-size: 11px;
+    padding: 11px 17px;
 }
 
 /* SOBRE */
 
 .sobre {
-    background: linear-gradient(135deg, #f9e7ed, #fff1f5);
     text-align: center;
     padding: 75px 20px;
+    background: linear-gradient(135deg, #f9e7ed, #fff8fa);
+    border-top: 1px solid #efd8e1;
+    border-bottom: 1px solid #efd8e1;
 }
 
 .sobre h2,
 .contato h2 {
     color: #92576e;
-    font-family: Georgia, serif;
-    font-size: 32px;
-    margin-bottom: 22px;
+    font: normal 32px Georgia, serif;
+    margin-bottom: 18px;
 }
 
 .sobre p {
-    max-width: 700px;
+    max-width: 720px;
     margin: auto;
     line-height: 1.9;
+    font-size: 14px;
 }
 
 /* CONTATO */
 
 .contato {
     text-align: center;
-    padding: 70px 20px;
+    padding: 65px 20px;
+    background: white;
 }
 
 .contato p {
     margin-bottom: 20px;
-    line-height: 1.7;
+    color: #765f68;
 }
 
 /* RODAPÉ */
 
 footer {
-    background: #f4dce5;
+    background: #f2dce5;
     text-align: center;
-    padding: 28px;
+    padding: 25px;
     color: #805969;
-    font-size: 14px;
-    line-height: 1.9;
+    font-size: 12px;
+    line-height: 2;
 }
 
 /* WHATSAPP FIXO */
 
 .whatsapp-fixo {
     position: fixed;
-    right: 20px;
-    bottom: 20px;
+    right: 18px;
+    bottom: 18px;
     background: #25d366;
     color: white;
-    padding: 15px 20px;
+    padding: 13px 18px;
     border-radius: 30px;
     text-decoration: none;
     font-weight: bold;
-    z-index: 200;
-    box-shadow: 0 5px 20px rgba(0,0,0,.15);
+    font-size: 13px;
+    z-index: 100;
+    box-shadow: 0 6px 20px #0002;
     transition: .3s;
 }
 
 .whatsapp-fixo:hover {
-    transform: scale(1.08);
+    transform: translateY(-4px);
 }
 
-/* ANIMAÇÕES */
-
-@keyframes aparecer {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+/* ANIMAÇÃO AO ROLAR */
 
 .revelar {
     opacity: 0;
-    transform: translateY(35px);
+    transform: translateY(25px);
     transition: opacity .8s ease, transform .8s ease;
 }
 
@@ -335,47 +346,42 @@ footer {
     transform: translateY(0);
 }
 
+@keyframes flutuar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
 /* CELULAR */
 
-@media (max-width: 600px) {
+@media(max-width: 600px) {
     header h1 {
-        font-size: 27px;
+        letter-spacing: 3px;
     }
 
     nav a {
-        margin: 7px;
-        font-size: 13px;
+        margin: 5px 7px;
+        font-size: 12px;
     }
 
     .banner {
-        padding: 75px 15px;
-    }
-
-    .banner h2 {
-        font-size: 30px;
+        padding: 75px 20px;
     }
 
     .produtos {
         grid-template-columns: 1fr;
-        padding: 20px 7%;
+        padding-left: 8%;
+        padding-right: 8%;
     }
 
     .produto img {
-        height: 350px;
-    }
-
-    .separador {
-        font-size: 11px;
-        letter-spacing: 2px;
+        height: 360px;
     }
 }
 
-/* ACESSIBILIDADE */
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
+@media(prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
         scroll-behavior: auto !important;
     }
 
@@ -402,108 +408,130 @@ footer {
 </nav>
 
 <section class="banner" id="inicio">
-    <h2>Vista sua melhor versão</h2>
-    <p>Peças escolhidas para valorizar sua beleza e seu estilo.</p>
-    <a href="#colecao" class="botao">Conheça nossa coleção</a>
+    <p class="mini-titulo">Moda feminina • Estilo • Sofisticação</p>
+    <h2>Vista sua melhor <span>versão</span></h2>
+    <p>Peças escolhidas para valorizar sua beleza, destacar sua personalidade e acompanhar você em todos os momentos.</p>
+    <a href="#colecao" class="botao">CONHEÇA NOSSA COLEÇÃO</a>
 </section>
 
-<div class="separador">✦ NOVA COLEÇÃO ✦</div>
+<div class="divisoria">Uma seleção especial para você</div>
 
 <section id="colecao">
 
-    <div class="titulo">
+    <div class="titulo revelar">
+        <small>La Voie Boutique apresenta</small>
         <h2>Nossa Coleção</h2>
         <p>Encontre a peça perfeita para cada ocasião.</p>
     </div>
 
     <div class="produtos">
 
-        <div class="produto">
+        <div class="produto revelar">
             <img src="vestido-preto.jpg" alt="Vestido longo preto">
-            <h3>Vestido Longo Elegance</h3>
-            <p class="descricao">Vestido longo preto com fenda lateral e costas abertas. Sofisticado para festas e ocasiões especiais.</p>
-            <p class="preco">R$ 200,00</p>
-            <a class="botao" href="https://wa.me/5515997576895?text=Tenho%20interesse%20no%20Vestido%20Longo%20Elegance">Comprar pelo WhatsApp</a>
+            <div class="produto-conteudo">
+                <h3>Vestido Longo Elegance</h3>
+                <p class="descricao">Vestido longo preto com fenda lateral e costas abertas. Sofisticado e elegante, ideal para festas e ocasiões especiais.</p>
+                <p class="preco"><small>Valor da peça</small>R$ 199,90</p>
+                <a class="botao" href="https://wa.me/5515997576895?text=Tenho%20interesse%20no%20Vestido%20Longo%20Elegance">COMPRAR PELO WHATSAPP</a>
+            </div>
         </div>
 
-        <div class="produto">
+        <div class="produto revelar">
             <img src="vestido-rosa.jpg" alt="Vestido rosa">
-            <h3>Vestido Rosa Charm</h3>
-            <p class="descricao">Vestido rosa delicado e feminino. Perfeito para passeios, encontros e eventos.</p>
-            <p class="preco">Consulte disponibilidade</p>
-            <a class="botao" href="https://wa.me/5515997576895?text=Tenho%20interesse%20no%20Vestido%20Rosa">Consultar pelo WhatsApp</a>
+            <div class="produto-conteudo">
+                <h3>Vestido Rosa Charm</h3>
+                <p class="descricao">Vestido rosa delicado e feminino. Perfeito para passeios, encontros e eventos durante o dia.</p>
+                <p class="preco"><small>Valor da peça</small>R$ 179,90</p>
+                <a class="botao" href="https://wa.me/5515997576895?text=Tenho%20interesse%20no%20Vestido%20Rosa%20Charm">COMPRAR PELO WHATSAPP</a>
+            </div>
         </div>
 
-        <div class="produto">
+        <div class="produto revelar">
             <img src="vestido-midi.jpg" alt="Vestido midi">
-            <h3>Vestido Midi Clássico</h3>
-            <p class="descricao">Modelo midi elegante e versátil. Ideal para o trabalho, encontros e ocasiões especiais.</p>
-            <p class="preco">Consulte disponibilidade</p>
-            <a class="botao" href="https://wa.me/5515997576895?text=Tenho%20interesse%20no%20Vestido%20Midi">Consultar pelo WhatsApp</a>
+            <div class="produto-conteudo">
+                <h3>Vestido Midi Clássico</h3>
+                <p class="descricao">Modelo midi elegante e versátil. Ideal para o trabalho, encontros e ocasiões especiais.</p>
+                <p class="preco"><small>Valor da peça</small>R$ 169,90</p>
+                <a class="botao" href="https://wa.me/5515997576895?text=Tenho%20interesse%20no%20Vestido%20Midi">COMPRAR PELO WHATSAPP</a>
+            </div>
         </div>
 
-        <div class="produto">
+        <div class="produto revelar">
             <img src="conjunto.jpg" alt="Conjunto feminino">
-            <h3>Conjunto Modern Chic</h3>
-            <p class="descricao">Conjunto feminino moderno e elegante. Uma opção prática para criar um look completo.</p>
-            <p class="preco">Consulte disponibilidade</p>
-            <a class="botao" href="https://wa.me/5515997576895?text=Tenho%20interesse%20no%20Conjunto">Consultar pelo WhatsApp</a>
+            <div class="produto-conteudo">
+                <h3>Conjunto Modern Chic</h3>
+                <p class="descricao">Conjunto feminino moderno e elegante. Uma opção prática para criar um look completo e estiloso.</p>
+                <p class="preco"><small>Valor da peça</small>R$ 219,90</p>
+                <a class="botao" href="https://wa.me/5515997576895?text=Tenho%20interesse%20no%20Conjunto%20Modern%20Chic">COMPRAR PELO WHATSAPP</a>
+            </div>
         </div>
 
-        <div class="produto">
+        <div class="produto revelar">
             <img src="blusa.jpg" alt="Blusa feminina">
-            <h3>Blusa Delicada</h3>
-            <p class="descricao">Blusa feminina com visual delicado. Combina com calças, saias e shorts.</p>
-            <p class="preco">Consulte disponibilidade</p>
-            <a class="botao" href="https://wa.me/5515997576895?text=Tenho%20interesse%20na%20Blusa">Consultar pelo WhatsApp</a>
+            <div class="produto-conteudo">
+                <h3>Blusa Delicada</h3>
+                <p class="descricao">Blusa feminina com visual delicado. Combina com calças, saias e shorts para diferentes ocasiões.</p>
+                <p class="preco"><small>Valor da peça</small>R$ 79,90</p>
+                <a class="botao" href="https://wa.me/5515997576895?text=Tenho%20interesse%20na%20Blusa%20Delicada">COMPRAR PELO WHATSAPP</a>
+            </div>
         </div>
 
-        <div class="produto">
+        <div class="produto revelar">
             <img src="calca.jpg" alt="Calça feminina">
-            <h3>Calça Alfaiataria</h3>
-            <p class="descricao">Calça de estilo clássico e sofisticado. Perfeita para combinações elegantes.</p>
-            <p class="preco">Consulte disponibilidade</p>
-            <a class="botao" href="https://wa.me/5515997576895?text=Tenho%20interesse%20na%20Calca">Consultar pelo WhatsApp</a>
+            <div class="produto-conteudo">
+                <h3>Calça Alfaiataria</h3>
+                <p class="descricao">Calça de estilo clássico e sofisticado. Perfeita para combinar com camisas e blusas elegantes.</p>
+                <p class="preco"><small>Valor da peça</small>R$ 139,90</p>
+                <a class="botao" href="https://wa.me/5515997576895?text=Tenho%20interesse%20na%20Calca%20Alfaiataria">COMPRAR PELO WHATSAPP</a>
+            </div>
         </div>
 
-        <div class="produto">
+        <div class="produto revelar">
             <img src="saia.jpg" alt="Saia feminina">
-            <h3>Saia Feminina</h3>
-            <p class="descricao">Saia charmosa e versátil para looks delicados e modernos.</p>
-            <p class="preco">Consulte disponibilidade</p>
-            <a class="botao" href="https://wa.me/5515997576895?text=Tenho%20interesse%20na%20Saia">Consultar pelo WhatsApp</a>
+            <div class="produto-conteudo">
+                <h3>Saia Feminina</h3>
+                <p class="descricao">Saia charmosa e versátil para looks delicados. Combine com blusas e acessórios para diferentes momentos.</p>
+                <p class="preco"><small>Valor da peça</small>R$ 99,90</p>
+                <a class="botao" href="https://wa.me/5515997576895?text=Tenho%20interesse%20na%20Saia%20Feminina">COMPRAR PELO WHATSAPP</a>
+            </div>
         </div>
 
-        <div class="produto">
+        <div class="produto revelar">
             <img src="short.jpg" alt="Short feminino">
-            <h3>Short Casual Chic</h3>
-            <p class="descricao">Short feminino para produções leves e modernas. Ideal para passeios.</p>
-            <p class="preco">Consulte disponibilidade</p>
-            <a class="botao" href="https://wa.me/5515997576895?text=Tenho%20interesse%20no%20Short">Consultar pelo WhatsApp</a>
+            <div class="produto-conteudo">
+                <h3>Short Casual Chic</h3>
+                <p class="descricao">Short feminino para produções leves e modernas. Ideal para passeios e dias descontraídos.</p>
+                <p class="preco"><small>Valor da peça</small>R$ 89,90</p>
+                <a class="botao" href="https://wa.me/5515997576895?text=Tenho%20interesse%20no%20Short%20Casual%20Chic">COMPRAR PELO WHATSAPP</a>
+            </div>
         </div>
 
-        <div class="produto">
+        <div class="produto revelar">
             <img src="bolsa.jpg" alt="Bolsa feminina">
-            <h3>Bolsa Elegance</h3>
-            <p class="descricao">Bolsa feminina charmosa e prática para complementar seu visual.</p>
-            <p class="preco">Consulte disponibilidade</p>
-            <a class="botao" href="https://wa.me/5515997576895?text=Tenho%20interesse%20na%20Bolsa">Consultar pelo WhatsApp</a>
+            <div class="produto-conteudo">
+                <h3>Bolsa Elegance</h3>
+                <p class="descricao">Bolsa feminina charmosa e prática. Um acessório para complementar seu visual no dia a dia.</p>
+                <p class="preco"><small>Valor da peça</small>R$ 129,90</p>
+                <a class="botao" href="https://wa.me/5515997576895?text=Tenho%20interesse%20na%20Bolsa%20Elegance">COMPRAR PELO WHATSAPP</a>
+            </div>
         </div>
 
-        <div class="produto">
+        <div class="produto revelar">
             <img src="acessorios.jpg" alt="Acessórios femininos">
-            <h3>Acessórios Especiais</h3>
-            <p class="descricao">Acessórios para completar sua produção. Pequenos detalhes que fazem a diferença.</p>
-            <p class="preco">Consulte disponibilidade</p>
-            <a class="botao" href="https://wa.me/5515997576895?text=Quero%20conhecer%20os%20acessorios">Consultar pelo WhatsApp</a>
+            <div class="produto-conteudo">
+                <h3>Acessórios Especiais</h3>
+                <p class="descricao">Acessórios para completar sua produção. Pequenos detalhes que deixam seu look ainda mais especial.</p>
+                <p class="preco"><small>Valor da peça</small>R$ 49,90</p>
+                <a class="botao" href="https://wa.me/5515997576895?text=Quero%20conhecer%20os%20acessorios">COMPRAR PELO WHATSAPP</a>
+            </div>
         </div>
 
     </div>
 </section>
 
-<div class="separador">✦ NOSSA ESSÊNCIA ✦</div>
+<div class="divisoria">Beleza nos detalhes, confiança em cada escolha</div>
 
-<section class="sobre" id="sobre">
+<section class="sobre revelar" id="sobre">
     <h2>Sobre a La Voie Boutique</h2>
     <p>
         A La Voie Boutique acredita que cada mulher merece se sentir
@@ -513,18 +541,13 @@ footer {
     </p>
 </section>
 
-<div class="separador">✦ SERÁ UM PRAZER ATENDER VOCÊ ✦</div>
-
-<section class="contato" id="contato">
-    <h2>Fale com a gente!</h2>
-    <p>Consulte tamanhos, cores, valores e disponibilidade.</p>
-
-    <a class="botao"
-       href="https://wa.me/5515997576895?text=Ola!%20Vim%20pelo%20site%20da%20La%20Voie%20Boutique">
-       Conversar pelo WhatsApp
+<section class="contato revelar" id="contato">
+    <h2>Vamos encontrar seu próximo look?</h2>
+    <p>Fale com a gente para consultar tamanhos, cores e disponibilidade.</p>
+    <a class="botao" href="https://wa.me/5515997576895?text=Ola!%20Vim%20pelo%20site%20da%20La%20Voie%20Boutique">
+        CONVERSAR PELO WHATSAPP
     </a>
-
-    <p style="margin-top: 25px;">WhatsApp: (15) 99757-6895</p>
+    <p style="margin-top:20px">WhatsApp: (15) 99757-6895</p>
 </section>
 
 <footer>
@@ -532,53 +555,27 @@ footer {
     <p>Elegância em cada detalhe.</p>
 </footer>
 
-<a class="whatsapp-fixo"
-   href="https://wa.me/5515997576895"
-   target="_blank">
-   WhatsApp
+<a class="whatsapp-fixo" href="https://wa.me/5515997576895" target="_blank" rel="noopener">
+    WhatsApp
 </a>
 
 <script>
-// ANIMAÇÃO DOS ELEMENTOS AO ROLAR A PÁGINA
+const itens = document.querySelectorAll('.revelar');
 
-document.addEventListener("DOMContentLoaded", function() {
-
-    const elementos = document.querySelectorAll(
-        ".titulo, .produto, .sobre, .contato"
-    );
-
-    elementos.forEach(function(elemento) {
-        elemento.classList.add("revelar");
-    });
-
-    if ("IntersectionObserver" in window) {
-
-        const observador = new IntersectionObserver(function(entradas, observer) {
-
-            entradas.forEach(function(entrada) {
-
-                if (entrada.isIntersecting) {
-                    entrada.target.classList.add("visivel");
-                    observer.unobserve(entrada.target);
-                }
-
-            });
-
-        }, {
-            threshold: 0.12
+if ('IntersectionObserver' in window) {
+    const observador = new IntersectionObserver((entradas, obs) => {
+        entradas.forEach(entrada => {
+            if (entrada.isIntersecting) {
+                entrada.target.classList.add('visivel');
+                obs.unobserve(entrada.target);
+            }
         });
+    }, { threshold: 0.12 });
 
-        elementos.forEach(function(elemento) {
-            observador.observe(elemento);
-        });
-
-    } else {
-        elementos.forEach(function(elemento) {
-            elemento.classList.add("visivel");
-        });
-    }
-
-});
+    itens.forEach(item => observador.observe(item));
+} else {
+    itens.forEach(item => item.classList.add('visivel'));
+}
 </script>
 
 </body>

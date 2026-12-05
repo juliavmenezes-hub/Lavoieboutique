@@ -1,855 +1,420 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- SEO & Otimização de Pré-visualização para WhatsApp (GitHub Pages) -->
-    <title>Lavoie Boutique | Elegância em Cada Detalhe</title>
-    <meta name="description" content="Vestido Longo Preto com fenda lateral e costas abertas por R$ 200,00 na Lavoie Boutique.">
-    
-    <!-- Open Graph / WhatsApp Preview -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Lavoie Boutique | Vestido Longo Preto">
-    <meta property="og:description" content="Elegância em cada detalhe. Garanta o seu Vestido Longo Preto por R$ 200,00.">
-    <meta property="og:image" content="Eleg%C3%A2ncia%20Noturna%20com%20Orqu%C3%ADdeas%20e%20Champanhe_2.png">
 
-    <!-- Fontes Google -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --bg-principal: #FFFFFF;
-            --bg-suave: #FFF9FA;
-            --rosa-bebe: #FAD0EC;
-            --rosa-destaque: #E898B6;
-            --rosa-hover: #D883A3;
-            --marrom-suave: #4A3B37;
-            --cinza-texto: #6B5E5B;
-            --borda-suave: #F3E2E6;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Montserrat', sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-principal);
-            color: var(--cinza-texto);
-            line-height: 1.6;
-        }
-
-        h1, h2, h3, h4 {
-            font-family: 'Cormorant Garamond', serif;
-            color: var(--marrom-suave);
-            letter-spacing: 1px;
-        }
-
-        /* Cabeçalho Sticky */
-        header {
-            background-color: var(--bg-principal);
-            border-bottom: 1px solid var(--borda-suave);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            padding: 15px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            letter-spacing: 3px;
-            color: var(--marrom-suave);
-            text-decoration: none;
-        }
-
-        nav a {
-            margin-left: 20px;
-            text-decoration: none;
-            color: var(--marrom-suave);
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--rosa-destaque);
-        }
-
-        /* Botão Rosa Principal */
-        .btn-rosa {
-            display: inline-block;
-            background-color: var(--rosa-destaque);
-            color: #FFFFFF;
-            padding: 14px 28px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            font-size: 0.85rem;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(232, 152, 182, 0.3);
-        }
-
-        .btn-rosa:hover {
-            background-color: var(--rosa-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(232, 152, 182, 0.4);
-        }
-
-        /* Hero / Capa */
-        .hero {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 60px 5%;
-            background-color: var(--bg-suave);
-            min-height: 80vh;
-        }
-
-        .hero-text {
-            max-width: 50%;
-        }
-
-        .hero-text h1 {
-            font-size: 3.5rem;
-            line-height: 1.1;
-            margin-bottom: 15px;
-        }
-
-        .hero-text p.subtitulo {
-            font-size: 1.3rem;
-            font-style: italic;
-            color: var(--rosa-destaque);
-            margin-bottom: 30px;
-            font-family: 'Cormorant Garamond', serif;
-        }
-
-        .hero-image {
-            max-width: 45%;
-            text-align: center;
-        }
-
-        .hero-image img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-        }
-
-        /* Detalhes do Produto */
-        .produto {
-            padding: 80px 5%;
-            display: flex;
-            gap: 50px;
-            align-items: center;
-        }
-
-        .produto-galeria {
-            flex: 1;
-            display: flex;
-            gap: 15px;
-        }
-
-        .produto-galeria img {
-            width: 50%;
-            height: auto;
-            border-radius: 8px;
-            object-fit: cover;
-        }
-
-        .produto-info {
-            flex: 1;
-        }
-
-        .produto-info h2 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        .preco {
-            font-size: 2.2rem;
-            color: var(--marrom-suave);
-            font-weight: 700;
-            margin: 15px 0 5px 0;
-        }
-
-        .parcelamento {
-            font-size: 0.95rem;
-            color: var(--rosa-destaque);
-            font-weight: 500;
-            margin-bottom: 25px;
-        }
-
-        .detalhes-lista {
-            list-style: none;
-            margin-bottom: 30px;
-        }
-
-        .detalhes-lista li {
-            padding: 8px 0;
-            border-bottom: 1px solid var(--borda-suave);
-            font-size: 0.95rem;
-        }
-
-        .detalhes-lista strong {
-            color: var(--marrom-suave);
-        }
-
-        /* Tabela Guia de Tamanhos */
-        .tamanhos {
-            background-color: var(--bg-suave);
-            padding: 60px 5%;
-            text-align: center;
-        }
-
-        .tamanhos h3 {
-            font-size: 2rem;
-            margin-bottom: 20px;
-        }
-
-        .tabela-tamanhos {
-            max-width: 600px;
-            margin: 0 auto;
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
-        }
-
-        .tabela-tamanhos th, .tabela-tamanhos td {
-            padding: 12px 15px;
-            border: 1px solid var(--borda-suave);
-        }
-
-        .tabela-tamanhos th {
-            background-color: var(--rosa-bebe);
-            color: var(--marrom-suave);
-        }
-
-        /* Rodapé de Contato */
-        footer {
-            background-color: var(--bg-principal);
-            border-top: 1px solid var(--borda-suave);
-            padding: 40px 5% 20px;
-            text-align: center;
-        }
-
-        .contato-info {
-            margin-bottom: 25px;
-        }
-
-        .contato-info p {
-            margin: 5px 0;
-            font-size: 0.95rem;
-        }
-
-        .redes-sociais a {
-            color: var(--rosa-destaque);
-            text-decoration: none;
-            font-weight: 600;
-            margin: 0 10px;
-        }
-
-        .copyright {
-            margin-top: 30px;
-            font-size: 0.8rem;
-            color: #aaa;
-        }
-
-        /* Dispositivos Móveis */
-        @media (max-width: 768px) {
-            .hero, .produto {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .hero-text, .hero-image, .produto-info {
-                max-width: 100%;
-            }
-
-            .hero-text h1 {
-                font-size: 2.5rem;
-            }
-
-            .produto-galeria {
-                flex-direction: column;
-            }
-
-            .produto-galeria img {
-                width: 100%;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <!-- Header -->
-    <header>
-        <a href="#" class="logo">LAVOIE BOUTIQUE</a>
-        <nav>
-            <a href="#produto">O Vestido</a>
-            <a href="#tamanhos">Tamanhos</a>
-            <a href="#contato">Contato</a>
-        </nav>
-    </header>
-
-    <!-- Seção Capa (Hero) -->
-    <section class="hero">
-        <div class="hero-text">
-            <h1>LAVOIE BOUTIQUE</h1>
-            <p class="subtitulo">Elegância em cada detalhe</p>
-            <p style="margin-bottom: 25px;">Descubra a sofisticação do nosso Vestido Longo Preto com fenda lateral e costas abertas. O equilíbrio perfeito entre delicadeza e poder.</p>
-            <a href="#produto" class="btn-rosa">CONHEÇA O VESTIDO</a>
-        </div>
-        <div class="hero-image">
-            <img src="Eleg%C3%A2ncia%20Noturna%20com%20Orqu%C3%ADdeas%20e%20Champanhe_2.png" alt="Lavoie Boutique - Vestido Preto Frente">
-        </div>
-    </section>
-
-    <!-- Apresentação do Produto -->
-    <section class="produto" id="produto">
-        <div class="produto-galeria">
-            <img src="Eleg%C3%A2ncia%20Noturna%20com%20Orqu%C3%ADdeas%20e%20Champanhe_2.png" alt="Vestido Longo Preto - Frente">
-            <img src="Glamour%20Noturno%20no%20Hotel%20Luxuoso.png" alt="Vestido Longo Preto - Costas">
-        </div>
-
-        <div class="produto-info">
-            <h2>Vestido Longo Preto</h2>
-            <p class="preco">R$ 200,00</p>
-            <p class="parcelamento">até 4x de R$ 50,00 sem juros (ou R$ 180,00 à vista no PIX)</p>
-
-            <ul class="detalhes-lista">
-                <li><strong>Cor:</strong> Preto clássico</li>
-                <li><strong>Comprimento:</strong> Longo</li>
-                <li><strong>Detalhes:</strong> Fenda lateral elegante e costas abertas</li>
-                <li><strong>Tamanhos disponíveis:</strong> PP ao GG (sob consulta)</li>
-            </ul>
-
-            <a href="https://wa.me/5515997576895?text=Ol%C3%A1%2C%20J%C3%BAlia!%20Gostaria%20de%20comprar%20o%20Vestido%20Longo%20Preto%20por%20R%24%20200%2C00." target="_blank" class="btn-rosa">
-                COMPRAR PELO WHATSAPP
-            </a>
-        </div>
-    </section>
-
-    <!-- Guia de Tamanhos -->
-    <section class="tamanhos" id="tamanhos">
-        <h3>Guia de Tamanhos</h3>
-        <table class="tabela-tamanhos">
-            <thead>
-                <tr>
-                    <th>Tamanho</th>
-                    <th>Busto (cm)</th>
-                    <th>Cintura (cm)</th>
-                    <th>Quadril (cm)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>PP (34)</td>
-                    <td>80-84</td>
-                    <td>62-66</td>
-                    <td>90-94</td>
-                </tr>
-                <tr>
-                    <td>P (36)</td>
-                    <td>85-89</td>
-                    <td>67-71</td>
-                    <td>95-99</td>
-                </tr>
-                <tr>
-                    <td>M (38)</td>
-                    <td>90-94</td>
-                    <td>72-76</td>
-                    <td>100-104</td>
-                </tr>
-                <tr>
-                    <td>G (40)</td>
-                    <td>95-99</td>
-                    <td>77-81</td>
-                    <td>105-109</td>
-                </tr>
-                <tr>
-                    <td>GG (42)</td>
-                    <td>100-104</td>
-                    <td>82-86</td>
-                    <td>110-114</td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
-
-    <!-- Rodapé e Contato -->
-    <footer id="contato">
-        <div class="contato-info">
-            <h3>Atendimento exclusivo</h3>
-            <p>Vendedora: <strong>Júlia</strong></p>
-            <p>WhatsApp: <strong>(15) 99757-6895</strong></p>
-        </div>
-
-        <div class="redes-sociais">
-            <a href="https://instagram.com/lavoie_boutique" target="_blank">@lavoie_boutique</a>
-        </div>
-
-        <p class="copyright">© Lavoie Boutique. Todos os direitos reservados.</p>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fce7f0">
+  <title>Vestido Longo Preto | La Voie Boutique</title>
 
-  <title>Lavoie Boutique | Elegância em Cada Detalhe</title>
-
-  <meta name="description" content="Vestido Longo Preto por R$ 200,00 na Lavoie Boutique.">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Lavoie Boutique | Vestido Longo Preto">
-  <meta property="og:description" content="Elegância em cada detalhe. Garanta seu vestido por R$ 200,00.">
-  <meta property="og:image" content="vestido-longo-preto.jpg">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          rose: {
+            50:'#fff7fa',
+            100:'#fce7f0',
+            200:'#f7cddd',
+            300:'#eda9c4',
+            500:'#d8759d',
+            600:'#c45d87'
+          },
+          ink: '#29232a'
+        },
+        fontFamily: { serif: ['Georgia','serif'] }
+      }}
+    }
+  </script>
 
   <style>
-    :root {
-      --bg-principal: #fff;
-      --bg-suave: #fff9fa;
-      --rosa-bebe: #fad0ec;
-      --rosa-destaque: #e898b6;
-      --rosa-hover: #d883a3;
-      --marrom-suave: #4a3b37;
-      --cinza-texto: #6b5e5b;
-      --borda-suave: #f3e2e6;
+    html { scroll-behavior:smooth; }
+    body { background:#fffafd; color:#29232a; }
+    .soft-shadow {
+      box-shadow:0 18px 55px rgba(161,83,117,.12);
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Montserrat', sans-serif;
+    .hero-overlay {
+      background:linear-gradient(90deg,rgba(30,20,26,.70),rgba(30,20,26,.12));
     }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg-principal);
-      color: var(--cinza-texto);
-      line-height: 1.6;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Cormorant Garamond', serif;
-      color: var(--marrom-suave);
-      letter-spacing: 1px;
-    }
-
-    header {
-      background: #fff;
-      border-bottom: 1px solid var(--borda-suave);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      padding: 15px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-size: 1.8rem;
-      font-weight: 700;
-      letter-spacing: 3px;
-      color: var(--marrom-suave);
-      text-decoration: none;
-    }
-
-    nav a {
-      margin-left: 20px;
-      text-decoration: none;
-      color: var(--marrom-suave);
-      font-weight: 500;
-      font-size: .9rem;
-    }
-
-    nav a:hover {
-      color: var(--rosa-destaque);
-    }
-
-    .btn-rosa {
-      display: inline-block;
-      background: var(--rosa-destaque);
-      color: #fff;
-      padding: 14px 28px;
-      border-radius: 30px;
-      text-decoration: none;
-      font-weight: 600;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      font-size: .85rem;
-      transition: .3s;
-      border: 0;
-      cursor: pointer;
-      box-shadow: 0 4px 15px #e898b64d;
-    }
-
-    .btn-rosa:hover {
-      background: var(--rosa-hover);
-      transform: translateY(-2px);
-    }
-
-    .hero {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 40px;
-      padding: 60px 5%;
-      background: var(--bg-suave);
-      min-height: 80vh;
-    }
-
-    .hero-text {
-      max-width: 50%;
-    }
-
-    .hero-text h1 {
-      font-size: 3.5rem;
-      line-height: 1.1;
-      margin-bottom: 15px;
-    }
-
-    .subtitulo {
-      font-size: 1.3rem;
-      font-style: italic;
-      color: var(--rosa-destaque);
-      margin-bottom: 30px;
-      font-family: 'Cormorant Garamond', serif;
-    }
-
-    .hero-image {
-      max-width: 45%;
-      text-align: center;
-    }
-
-    .hero-image img {
-      max-width: 100%;
-      max-height: 680px;
-      height: auto;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px #0000000d;
-      object-fit: cover;
-    }
-
-    .produto {
-      padding: 80px 5%;
-      display: flex;
-      gap: 50px;
-      align-items: center;
-    }
-
-    .produto-galeria {
-      flex: 1;
-      display: flex;
-      gap: 15px;
-    }
-
-    .produto-galeria img {
-      width: 100%;
-      max-width: 520px;
-      height: auto;
-      border-radius: 8px;
-      object-fit: cover;
-    }
-
-    .produto-info {
-      flex: 1;
-    }
-
-    .produto-info h2 {
-      font-size: 2.5rem;
-      margin-bottom: 10px;
-    }
-
-    .preco {
-      font-size: 2.2rem;
-      color: var(--marrom-suave);
-      font-weight: 700;
-      margin: 15px 0 5px;
-    }
-
-    .parcelamento {
-      font-size: .95rem;
-      color: var(--rosa-destaque);
-      font-weight: 500;
-      margin-bottom: 25px;
-    }
-
-    .detalhes-lista {
-      list-style: none;
-      margin-bottom: 30px;
-    }
-
-    .detalhes-lista li {
-      padding: 8px 0;
-      border-bottom: 1px solid var(--borda-suave);
-      font-size: .95rem;
-    }
-
-    .detalhes-lista strong {
-      color: var(--marrom-suave);
-    }
-
-    .tamanhos {
-      background: var(--bg-suave);
-      padding: 60px 5%;
-      text-align: center;
-    }
-
-    .tamanhos h3 {
-      font-size: 2rem;
-      margin-bottom: 20px;
-    }
-
-    .tabela-tamanhos {
-      max-width: 600px;
-      margin: 0 auto;
-      width: 100%;
-      border-collapse: collapse;
-      background: #fff;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .tabela-tamanhos th,
-    .tabela-tamanhos td {
-      padding: 12px 15px;
-      border: 1px solid var(--borda-suave);
-    }
-
-    .tabela-tamanhos th {
-      background: var(--rosa-bebe);
-      color: var(--marrom-suave);
-    }
-
-    footer {
-      border-top: 1px solid var(--borda-suave);
-      padding: 40px 5% 20px;
-      text-align: center;
-    }
-
-    .contato-info {
-      margin-bottom: 25px;
-    }
-
-    .contato-info p {
-      margin: 5px 0;
-      font-size: .95rem;
-    }
-
-    .redes-sociais a {
-      color: var(--rosa-destaque);
-      text-decoration: none;
-      font-weight: 600;
-      margin: 0 10px;
-    }
-
-    .copyright {
-      margin-top: 30px;
-      font-size: .8rem;
-      color: #aaa;
-    }
-
-    @media (max-width: 768px) {
-      header {
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      nav a {
-        margin: 0 8px;
-      }
-
-      .hero, .produto {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .hero-text,
-      .hero-image,
-      .produto-info {
-        max-width: 100%;
-      }
-
-      .hero-text h1 {
-        font-size: 2.5rem;
-      }
-
-      .produto-galeria {
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .produto-galeria img {
-        width: 100%;
-      }
-
-      .tabela-tamanhos {
-        font-size: .8rem;
-      }
-
-      .tabela-tamanhos th,
-      .tabela-tamanhos td {
-        padding: 8px 5px;
-      }
+    .btn { transition:transform .2s, box-shadow .2s; }
+    .btn:hover {
+      transform:translateY(-2px);
+      box-shadow:0 12px 24px rgba(196,93,135,.24);
     }
   </style>
 </head>
 
-<body>
+<body class="antialiased">
 
-  <header>
-    <a href="#" class="logo">LAVOIE BOUTIQUE</a>
+  <div class="bg-rose-100 text-rose-700 text-center text-sm font-semibold px-4 py-2">
+    LA VOIE BOUTIQUE · ELEGÂNCIA EM CADA DETALHE
+  </div>
 
-    <nav>
-      <a href="#produto">O Vestido</a>
-      <a href="#tamanhos">Tamanhos</a>
-      <a href="#contato">Contato</a>
-    </nav>
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-rose-100">
+    <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
+
+      <a href="#" class="font-serif text-2xl tracking-widest text-ink">
+        LA VOIE <span class="text-rose-500">BOUTIQUE</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm text-gray-600">
+        <a href="#vestido">O vestido</a>
+        <a href="#detalhes">Detalhes</a>
+        <a href="#avaliacoes">Depoimentos</a>
+      </nav>
+
+      <a href="#comprar" class="btn rounded-full bg-rose-500 text-white px-5 py-2.5 text-sm font-semibold">
+        Comprar
+      </a>
+
+    </div>
   </header>
 
-  <section class="hero">
+  <main>
 
-    <div class="hero-text">
-      <h1>LAVOIE BOUTIQUE</h1>
+    <!-- HERO -->
+    <section class="relative min-h-[640px] md:min-h-[720px] flex items-center bg-cover bg-center"
+      style="background-image:url('imagem-frente.png')">
 
-      <p class="subtitulo">
-        Elegância em cada detalhe
-      </p>
+      <div class="absolute inset-0 hero-overlay"></div>
 
-      <p style="margin-bottom:25px">
-        Descubra a sofisticação do nosso Vestido Longo Preto com fenda lateral. O equilíbrio perfeito entre delicadeza e poder.
-      </p>
+      <div class="relative max-w-7xl mx-auto w-full px-6 py-20">
+        <div class="max-w-xl text-white">
 
-      <a href="#produto" class="btn-rosa">
-        CONHEÇA O VESTIDO
-      </a>
-    </div>
+          <p class="uppercase tracking-widest text-rose-200 text-sm font-semibold">
+            Uma peça, infinitas ocasiões
+          </p>
 
-    <div class="hero-image">
-      <img
-        src="vestido-longo-preto.jpg"
-        alt="Modelo usando vestido longo preto com fenda lateral">
-    </div>
+          <h1 class="font-serif text-5xl sm:text-6xl leading-tight mt-5">
+            O preto que transforma sua presença.
+          </h1>
 
-  </section>
+          <p class="mt-6 text-white/90 text-lg leading-relaxed">
+            Vestido longo com fenda, caimento marcante e uma elegância
+            que fala por si. Para entrar em qualquer ocasião se sentindo inesquecível.
+          </p>
 
-  <section class="produto" id="produto">
+          <div class="mt-8 flex flex-wrap gap-3 text-sm">
+            <span class="rounded-full bg-white/15 border border-white/30 px-4 py-2">
+              ✦ Modelagem longa
+            </span>
+            <span class="rounded-full bg-white/15 border border-white/30 px-4 py-2">
+              ✦ Fenda lateral
+            </span>
+            <span class="rounded-full bg-white/15 border border-white/30 px-4 py-2">
+              ✦ Preto clássico
+            </span>
+          </div>
 
-    <div class="produto-galeria">
-      <img
-        src="vestido-longo-preto.jpg"
-        alt="Vestido Longo Preto - Frente">
-    </div>
+          <a href="#comprar"
+            class="btn inline-flex mt-9 rounded-full bg-rose-300 text-ink font-bold px-8 py-4">
+            QUERO O MEU VESTIDO →
+          </a>
 
-    <div class="produto-info">
+        </div>
+      </div>
+    </section>
 
-      <h2>Vestido Longo Preto</h2>
+    <!-- PRODUTO -->
+    <section id="vestido" class="py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-5 grid lg:grid-cols-2 gap-12 items-center">
 
-      <p class="preco">R$ 200,00</p>
+        <div class="grid grid-cols-2 gap-4">
 
-      <p class="parcelamento">
-        Até 4x de R$ 50,00 sem juros (ou R$ 180,00 à vista no PIX)
-      </p>
+          <img src="imagem-frente.png"
+            alt="Vestido preto visto de frente"
+            class="w-full h-[420px] sm:h-[560px] object-cover object-top rounded-2xl soft-shadow">
 
-      <ul class="detalhes-lista">
-        <li><strong>Cor:</strong> Preto clássico</li>
-        <li><strong>Comprimento:</strong> Longo</li>
-        <li><strong>Detalhes:</strong> Fenda lateral elegante e modelo tomara que caia</li>
-        <li><strong>Tamanhos disponíveis:</strong> PP ao GG (sob consulta)</li>
-      </ul>
+          <img src="imagem-costas.png"
+            alt="Vestido preto visto de costas"
+            class="w-full h-[420px] sm:h-[560px] object-cover object-top rounded-2xl soft-shadow mt-10">
 
-      <a
-        href="https://wa.me/5515997576895?text=Ol%C3%A1%2C%20J%C3%BAlia!%20Gostaria%20de%20comprar%20o%20Vestido%20Longo%20Preto%20por%20R%24%20200%2C00."
-        target="_blank"
-        rel="noopener"
-        class="btn-rosa">
-        COMPRAR PELO WHATSAPP
-      </a>
+        </div>
 
-    </div>
-  </section>
+        <div>
 
-  <section class="tamanhos" id="tamanhos">
+          <p class="uppercase tracking-widest text-rose-500 text-xs font-bold">
+            La Voie Boutique apresenta
+          </p>
 
-    <h3>Guia de Tamanhos</h3>
+          <h2 class="font-serif text-4xl sm:text-5xl mt-4">
+            Seu momento de brilhar começa com o look certo.
+          </h2>
 
-    <table class="tabela-tamanhos">
+          <p class="text-gray-600 leading-relaxed mt-6">
+            Um vestido preto longo que combina uma silhueta elegante
+            com uma fenda que acrescenta movimento e personalidade.
+            O modelo também traz costas abertas com amarração.
+          </p>
 
-      <thead>
-        <tr>
-          <th>Tamanho</th>
-          <th>Busto (cm)</th>
-          <th>Cintura (cm)</th>
-          <th>Quadril (cm)</th>
-        </tr>
-      </thead>
+          <ul class="mt-7 space-y-3 text-gray-700">
+            <li>✦ Decote tomara que caia</li>
+            <li>✦ Costas abertas com amarração</li>
+            <li>✦ Fenda lateral e comprimento longo</li>
+            <li>✦ Cor preta clássica</li>
+          </ul>
 
-      <tbody>
-        <tr><td>PP (34)</td><td>80-84</td><td>62-66</td><td>90-94</td></tr>
-        <tr><td>P (36)</td><td>85-89</td><td>67-71</td><td>95-99</td></tr>
-        <tr><td>M (38)</td><td>90-94</td><td>72-76</td><td>100-104</td></tr>
-        <tr><td>G (40)</td><td>95-99</td><td>77-81</td><td>105-109</td></tr>
-        <tr><td>GG (42)</td><td>100-104</td><td>82-86</td><td>110-114</td></tr>
-      </tbody>
+          <a href="#comprar"
+            class="btn inline-flex mt-9 rounded-full bg-rose-500 text-white font-semibold px-8 py-4">
+            GARANTIR O MEU
+          </a>
 
-    </table>
-  </section>
+        </div>
+      </div>
+    </section>
 
-  <footer id="contato">
+    <!-- DETALHES -->
+    <section id="detalhes" class="bg-rose-50 py-20">
 
-    <div class="contato-info">
-      <h3>Atendimento exclusivo</h3>
-      <p>Vendedora: <strong>Júlia</strong></p>
-      <p>WhatsApp: <strong>(15) 99757-6895</strong></p>
-    </div>
+      <div class="max-w-6xl mx-auto px-5 text-center">
 
-    <div class="redes-sociais">
-      <a href="https://instagram.com/lavoie_boutique"
-         target="_blank"
-         rel="noopener">
-        @lavoie_boutique
-      </a>
-    </div>
+        <p class="uppercase tracking-widest text-rose-500 text-xs font-bold">
+          Detalhes que encantam
+        </p>
 
-    <p class="copyright">
-      © Lavoie Boutique. Todos os direitos reservados.
+        <h2 class="font-serif text-4xl sm:text-5xl mt-4">
+          Elegância sem esforço
+        </h2>
+
+        <p class="text-gray-600 max-w-2xl mx-auto mt-5">
+          Do jantar especial à celebração mais aguardada,
+          o vestido acompanha você com presença e sofisticação.
+        </p>
+
+        <div class="grid sm:grid-cols-3 gap-5 mt-12 text-left">
+
+          <article class="bg-white rounded-2xl p-7 soft-shadow">
+            <div class="text-rose-500 text-3xl">♡</div>
+            <h3 class="font-semibold text-xl mt-4">Silhueta marcante</h3>
+            <p class="text-gray-600 text-sm mt-2">
+              Modelagem ajustada ao corpo com franzidos que destacam o visual.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-2xl p-7 soft-shadow">
+            <div class="text-rose-500 text-3xl">✧</div>
+            <h3 class="font-semibold text-xl mt-4">Detalhes especiais</h3>
+            <p class="text-gray-600 text-sm mt-2">
+              Fenda lateral e costas abertas com amarração.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-2xl p-7 soft-shadow">
+            <div class="text-rose-500 text-3xl">✦</div>
+            <h3 class="font-semibold text-xl mt-4">Versatilidade</h3>
+            <p class="text-gray-600 text-sm mt-2">
+              Combine com sandálias delicadas, salto alto e acessórios.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FOTOS ADICIONAIS -->
+    <section class="py-20">
+      <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-10 items-center">
+
+        <div>
+          <p class="uppercase tracking-widest text-rose-500 text-xs font-bold">
+            Vista-se de confiança
+          </p>
+
+          <h2 class="font-serif text-4xl sm:text-5xl mt-4">
+            De todos os ângulos, um encanto.
+          </h2>
+
+          <p class="text-gray-600 leading-relaxed mt-5">
+            A frente valoriza o colo e a fenda traz movimento.
+            Atrás, as costas abertas com amarração deixam o visual ainda mais especial.
+          </p>
+
+          <p class="text-sm text-gray-500 mt-4">
+            Confira as medidas e a disponibilidade do seu tamanho.
+          </p>
+        </div>
+
+        <img src="imagem-costas.png"
+          alt="Vista traseira do vestido"
+          class="w-full max-h-[650px] object-cover object-top rounded-3xl soft-shadow">
+
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section id="avaliacoes" class="bg-rose-50 py-20">
+
+      <div class="max-w-6xl mx-auto px-5">
+
+        <div class="text-center">
+          <p class="uppercase tracking-widest text-rose-500 text-xs font-bold">
+            Experiência La Voie
+          </p>
+
+          <h2 class="font-serif text-4xl sm:text-5xl mt-4">
+            Feito para momentos especiais
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5 mt-10">
+
+          <blockquote class="bg-white p-7 rounded-2xl soft-shadow">
+            <div class="text-amber-400">★★★★★</div>
+            <p class="text-gray-600 mt-4">
+              "O vestido é lindo e os detalhes deixam o look muito elegante!"
+            </p>
+            <footer class="font-semibold mt-5">Cliente La Voie</footer>
+          </blockquote>
+
+          <blockquote class="bg-white p-7 rounded-2xl soft-shadow">
+            <div class="text-amber-400">★★★★★</div>
+            <p class="text-gray-600 mt-4">
+              "Amei a combinação da fenda com as costas abertas."
+            </p>
+            <footer class="font-semibold mt-5">Cliente La Voie</footer>
+          </blockquote>
+
+          <blockquote class="bg-white p-7 rounded-2xl soft-shadow">
+            <div class="text-amber-400">★★★★★</div>
+            <p class="text-gray-600 mt-4">
+              "Uma opção linda para uma ocasião especial."
+            </p>
+            <footer class="font-semibold mt-5">Cliente La Voie</footer>
+          </blockquote>
+
+        </div>
+
+        <p class="text-xs text-gray-500 text-center mt-5">
+          Depoimentos ilustrativos. Substitua por avaliações reais antes de publicar.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- COMPRA -->
+    <section id="comprar" class="py-20">
+
+      <div class="max-w-4xl mx-auto px-5">
+
+        <div class="bg-white border border-rose-100 rounded-[2rem] p-7 sm:p-12 text-center soft-shadow">
+
+          <p class="uppercase tracking-widest text-rose-500 text-xs font-bold">
+            Escolha a sua elegância
+          </p>
+
+          <h2 class="font-serif text-4xl sm:text-5xl mt-4">
+            Vestido Longo Preto com Fenda
+          </h2>
+
+          <p class="text-gray-600 mt-4">
+            Um clássico para guardar na sua coleção.
+          </p>
+
+          <div class="mt-8">
+
+            <p class="text-gray-500 text-sm">Preço</p>
+
+            <p class="text-5xl font-bold text-rose-600 mt-1">
+              R$ 200,00
+            </p>
+
+            <p class="text-gray-600 mt-3 font-medium">
+              Ou em até 3x com juros no cartão.
+            </p>
+
+            <p class="text-xs text-gray-500 mt-1">
+              O valor das parcelas e o total final serão calculados
+              conforme a taxa da operadora no checkout.
+            </p>
+
+          </div>
+
+          <div class="mt-8">
+
+            <label for="tamanho" class="block text-sm font-semibold mb-2">
+              Selecione seu tamanho
+            </label>
+
+            <select id="tamanho"
+              class="w-full max-w-xs rounded-xl border border-rose-200 bg-rose-50 px-4 py-3">
+
+              <option value="">Escolha uma opção</option>
+              <option value="P">P</option>
+              <option value="M">M</option>
+              <option value="G">G</option>
+              <option value="GG">GG</option>
+
+            </select>
+
+          </div>
+
+          <button onclick="finalizarCompra()"
+            class="btn w-full max-w-md mt-8 rounded-full bg-rose-500 text-white font-bold px-8 py-4">
+
+            COMPRAR AGORA →
+
+          </button>
+
+          <div class="flex flex-wrap justify-center gap-6 text-xs text-gray-500 mt-6">
+            <span>♡ Atendimento acolhedor</span>
+            <span>🔒 Finalização segura no checkout</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-rose-100 py-10 text-center">
+
+    <a href="#" class="font-serif text-2xl tracking-widest">
+      LA VOIE <span class="text-rose-600">BOUTIQUE</span>
+    </a>
+
+    <p class="text-gray-600 text-sm mt-3">
+      Elegância em cada detalhe.
+    </p>
+
+    <p class="text-gray-500 text-xs mt-6">
+      © 2026 La Voie Boutique. Todos os direitos reservados.
     </p>
 
   </footer>
 
-</body>
-</html>
+  <!-- JAVASCRIPT -->
+  <script>
 
-    </footer>
+    // COLOQUE AQUI O LINK REAL DO CHECKOUT
+    const CHECKOUT_URL = "";
+
+    function finalizarCompra() {
+
+      const tamanho = document.getElementById("tamanho").value;
+
+      if (!tamanho) {
+        alert("Por favor, selecione seu tamanho antes de continuar.");
+        return;
+      }
+
+      if (!CHECKOUT_URL) {
+        alert(
+          "Tamanho selecionado: " + tamanho +
+          ". Adicione o link do checkout no código para ativar a compra."
+        );
+        return;
+      }
+
+      const separador = CHECKOUT_URL.includes("?") ? "&" : "?";
+
+      window.location.href =
+        CHECKOUT_URL + separador +
+        "tamanho=" + encodeURIComponent(tamanho);
+
+    }
+
+  </script>
 
 </body>
 </html>
